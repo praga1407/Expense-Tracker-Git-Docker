@@ -4,6 +4,7 @@ backend/node_modules/
 frontend/node_modules/
 
 # Build output
+dist/
 frontend/dist/
 backend/public/
 
