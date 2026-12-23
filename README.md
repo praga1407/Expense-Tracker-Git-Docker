@@ -2,9 +2,9 @@
 
 Full-stack expense tracking application built with **React (Vite)**, **Node.js / Express**, **SQLite**, **Docker**, and **GitHub Actions**.
 
-- **Repository:** `https://github.com/26sakthi/Expense-Tracker-Git-Docker`
-- **Container Image:** `<DOCKERHUB_USERNAME>/expense-tracker:latest`
-- **Local URL:** `http://localhost:8080` (`8080:3000`)
+- **Repository:** `https://github.com/praga1407/Expense-Tracker-Git-Docker`
+- **Container Image:** `<DOCKERHUB_USERNAME>/expensetracker:latest`
+- **Local URL:** `http://localhost:3000` (`3000:3000`)
 
 ## Folder Structure
 
@@ -85,7 +85,7 @@ npm run dev
 docker compose up --build -d
 ```
 
-Open `http://localhost:8080`. SQLite data persists in the named volume `expense_data` mounted at `/app/data`.
+Open `http://localhost:3000`. SQLite data persists in the named volume `expense_data` mounted at `/app/data`.
 
 To stop the container (keeping data):
 
@@ -102,7 +102,7 @@ cd Expense-Tracker-Git-Docker
 git init -b main
 git add .
 git commit -m "Initial Expense Tracker app with Docker and CI"
-git remote add origin https://github.com/26sakthi/Expense-Tracker-Git-Docker.git
+git remote add origin https://github.com/praga1407/Expense-Tracker-Git-Docker.git
 git push -u origin main
 ```
 
@@ -110,4 +110,4 @@ git push -u origin main
    - `DOCKERHUB_USERNAME` — your Docker Hub username
    - `DOCKERHUB_TOKEN` — a Docker Hub access token with Read & Write permissions
 
-Every push to `main` builds the image and publishes `<DOCKERHUB_USERNAME>/expense-tracker:latest` (plus a `sha-*` tag). Pull requests run a build-only verification step.
+Every push to `main` builds the image and publishes `<DOCKERHUB_USERNAME>/expensetracker:latest` (plus a `sha-*` tag). Pull requests run a build-only verification step.

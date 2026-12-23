@@ -32,7 +32,7 @@ jobs:
         id: image_meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ secrets.DOCKERHUB_USERNAME || 'local' }}/expense-tracker
+          images: ${{ secrets.DOCKERHUB_USERNAME || 'local' }}/expensetracker
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=semver,pattern={{version}}
