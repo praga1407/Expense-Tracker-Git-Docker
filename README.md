@@ -1,6 +1,6 @@
 # Expense Tracker (Git & Docker Automation)
 
-Full-stack expense tracking application built with **React (Vite)**, **Node.js / Express**, **SQLite**, **Docker**, and **GitHub Actions**.
+Full-stack expense tracking application built with **React (Vite)**, **Node.js / Express**, **SQLite**, **Docker**, and **GitHub Actions**. 
 
 - **Repository:** `https://github.com/26sakthi/Expense-Tracker-Git-Docker`
 - **Container Image:** `<DOCKERHUB_USERNAME>/expense-tracker:latest`
