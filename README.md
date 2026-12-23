@@ -61,7 +61,36 @@ Expense-Tracker-Git-Docker/
 | `PUT` | `/api/expenses/:id` | Update an existing expense |
 | `DELETE` | `/api/expenses/:id` | Delete an expense |
 
-## Run Locally (Without Docker)
+## Quick Start — Download & Run
+
+You can run this project either by **cloning the GitHub repository** (to edit or build locally) or by **pulling the ready-made image from Docker Hub** (fastest way to run without downloading the source code).
+
+### Option 1: Download from GitHub
+
+**Prerequisites:** Git, plus either Docker Desktop or Node.js `>= 20`.
+
+```bash
+git clone https://github.com/praga1407/Expense-Tracker-Git-Docker.git
+cd Expense-Tracker-Git-Docker
+```
+
+#### 1a. Build and run with Docker Compose (recommended)
+
+```bash
+docker compose up --build -d
+```
+
+- Opens at **http://localhost:3000** (container name: `ConExpenseTracker`)
+- Health check: **http://localhost:3000/api/health**
+- SQLite data persists in the named volume `expense_data` mounted at `/app/data`
+
+To stop the container (keeping saved data):
+
+```bash
+docker compose down
+```
+
+#### 1b. Run locally without Docker (for development)
 
 Start the backend API on port `3000`:
 
@@ -71,7 +100,7 @@ npm install
 npm run dev
 ```
 
-In a second terminal, start the Vite frontend on port `5173` (proxying `/api` to `localhost:3000`):
+In a second terminal, start the Vite frontend on port `5173` (proxies `/api` to `http://localhost:3000`):
 
 ```bash
 cd frontend
@@ -79,18 +108,61 @@ npm install
 npm run dev
 ```
 
-## Run With Docker Compose
+Open **http://localhost:5173** in your browser.
+
+---
+
+### Option 2: Download & Run from Docker Hub (No Source Code Needed)
+
+**Prerequisites:** Docker Desktop installed and running.
+
+Replace `YOUR_USERNAME` with your Docker Hub username (do **not** keep angle brackets). If the repository is private, run `docker login` first.
+
+These single-line commands work in **CMD**, **PowerShell**, and **Bash**:
 
 ```bash
-docker compose up --build -d
+# Optional: remove any existing container using port 3000
+docker rm -f ConExpenseTracker
+
+# Pull the latest image from Docker Hub
+docker pull YOUR_USERNAME/expensetracker:latest
+
+# Run the container with persistent SQLite storage
+docker run -d --name ConExpenseTracker --restart unless-stopped -p 3000:3000 -v expense_data:/app/data YOUR_USERNAME/expensetracker:latest
 ```
 
-Open `http://localhost:3000`. SQLite data persists in the named volume `expense_data` mounted at `/app/data`.
+Open **http://localhost:3000** in your browser.
 
-To stop the container (keeping data):
+#### Or run the Docker Hub image via Docker Compose
+
+If you already cloned the repository and want Compose to pull the published image instead of building:
+
+- **PowerShell:**
+  ```powershell
+  $env:DOCKERHUB_USERNAME = "YOUR_USERNAME"
+  docker compose pull
+  docker compose up -d --no-build
+  ```
+- **CMD:**
+  ```bat
+  set DOCKERHUB_USERNAME=YOUR_USERNAME
+  docker compose pull
+  docker compose up -d --no-build
+  ```
+- **Bash (macOS / Linux):**
+  ```bash
+  DOCKERHUB_USERNAME=YOUR_USERNAME docker compose pull
+  DOCKERHUB_USERNAME=YOUR_USERNAME docker compose up -d --no-build
+  ```
+
+### Useful Docker Commands
 
 ```bash
-docker compose down
+docker ps                          # Check container status and ports
+docker logs -f ConExpenseTracker   # View live application logs
+docker stop ConExpenseTracker      # Stop the container (keeps data)
+docker start ConExpenseTracker     # Start the stopped container
+docker rm -f ConExpenseTracker     # Remove the container (keeps expense_data volume)
 ```
 
 ## Push to GitHub & Automate Docker Hub
