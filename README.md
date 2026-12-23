@@ -85,7 +85,7 @@ npm run dev
 docker compose up --build -d
 ```
 
-Open `http://localhost:8080`. SQLite data persists in the named volume `expense_sqlite_data` mounted at `/app/data`.
+Open `http://localhost:8080`. SQLite data persists in the named volume `expense_data` mounted at `/app/data`.
 
 To stop the container (keeping data):
 
