@@ -1,0 +1,16 @@
+.git
+.github
+.gitignore
+README.md
+docker-compose.yml
+**/node_modules
+**/dist
+**/data
+**/*.db
+**/*.db-wal
+**/*.db-shm
+.env
+.env.*
+npm-debug.log*
+.DS_Store
+Thumbs.db

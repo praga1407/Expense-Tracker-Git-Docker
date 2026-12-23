@@ -1,0 +1,19 @@
+services:
+  expense-tracker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${DOCKERHUB_USERNAME:-local}/expense-tracker:latest
+    container_name: expense-tracker
+    restart: unless-stopped
+    ports:
+      - "8080:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DB_PATH: /app/data/expenses.db
+    volumes:
+      - expense_sqlite_data:/app/data
+
+volumes:
+  expense_sqlite_data:
